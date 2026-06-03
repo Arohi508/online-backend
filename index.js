@@ -190,17 +190,19 @@ app.delete("/delete-question/:id", authMiddleware, adminMiddleware, async (req, 
 
 app.post("/save-result", authMiddleware, async (req, res) => {
   try {
-    const {
-      examId,
-      examTitle,
-      name,
-      email,
-      score,
-      totalMarks,
-      violations,
-      violationTypes,
-      timeTaken,
-    } = req.body;
+   const {
+  examId,
+  examTitle,
+  name,
+  email,
+  score,
+  totalMarks,
+  violations,
+  violationTypes,
+  trustScore,
+  riskLevel,
+  timeTaken,
+} = req.body;
 
     // 🔹 KEEPING YOUR ORIGINAL LOGIC
     let status = "Clean";
@@ -215,22 +217,34 @@ app.post("/save-result", authMiddleware, async (req, res) => {
     let cheatingScore = 0;
 
     if (violationTypes && Array.isArray(violationTypes)) {
-      cheatingScore = violationTypes.length;
-    }
+  cheatingScore = violationTypes.length;
+}
 
-    const newResult = new Result({
-      examId,
-      examTitle,
-      name,
-      email,
-      score,
-      totalMarks,
-      violations,
-      violationTypes,
-      timeTaken,
-      cheatingScore, // NEW FIELD
-      status,
-    });
+console.log("===== SAVE RESULT DEBUG =====");
+console.log({
+  trustScore,
+  riskLevel,
+  violationTypes
+});
+console.log("=============================");
+
+const newResult = new Result({
+  examId,
+  examTitle,
+  name,
+  email,
+  score,
+  totalMarks,
+  violations,
+  violationTypes,
+
+  trustScore: Number(trustScore),
+  riskLevel: String(riskLevel),
+
+  timeTaken,
+  cheatingScore,
+  status,
+});
 
     await newResult.save();
 

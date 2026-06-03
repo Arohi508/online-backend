@@ -16,10 +16,21 @@ const resultSchema = new mongoose.Schema({
 
   status: String,
 
-  // ✅ NEW FIELD (no logic impact)
+  // Existing
   cheatingScore: {
     type: Number,
     default: 0
+  },
+
+  // NEW AI FIELDS
+  trustScore: {
+    type: Number,
+    default: 100
+  },
+
+  riskLevel: {
+    type: String,
+    default: "Low"
   },
 
   createdAt: {
